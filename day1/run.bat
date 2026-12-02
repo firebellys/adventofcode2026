@@ -1,2 +1,2 @@
-tsc day1.ts
+tsc
 node day1.js

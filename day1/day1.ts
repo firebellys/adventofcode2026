@@ -6,16 +6,22 @@ console.log(inventoryArray.length.toString());
 inventoryArray.sort();
 let listOfDupes: { id: string; count: number }[] = [];
 for (let i = 0; i < inventoryArray.length; i++) {
-  if (inventoryArray[i] === inventoryArray[i - 1]) {
-    if (listOfDupes.some(({ id }) => id === inventoryArray[i])) {
-      let vvv = listOfDupes.findIndex((dupe) => dupe.id === inventoryArray[i]);
+  if (listOfDupes.some((anItem) => anItem.id === inventoryArray[i])) {
+    let vvv = listOfDupes.findIndex((dupe) => dupe.id === inventoryArray[i])
+    if (listOfDupes[vvv] != null) {
       listOfDupes[vvv].count++;
-    } else {
-      listOfDupes.push({ id: inventoryArray[i], count: 2 });
     }
+  } else {
+    listOfDupes.push({ id: inventoryArray[i] ?? "bad", count: 1 });
   }
 }
-listOfDupes = listOfDupes.sort((a, b) => a.count - b.count)
+
+listOfDupes = listOfDupes.sort((a, b) => a.count - b.count);
 for (let i = 0; i < listOfDupes.length; i++) {
-  console.dir(listOfDupes[i]);
+  if (listOfDupes[i] != undefined) {
+    let counter = listOfDupes[i]?.count ?? -1;
+    if (counter < 4) {
+    }
+    console.dir(listOfDupes[i]);
+  }
 }
